@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="delta-token" content="{{TOKEN}}">
+<title>Delta Studio</title>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<header id="bar">
+  <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#D7263D"/><path d="M12 5 19 18H5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 11.2 14.4 15.8H9.6z" fill="#F2C14E"/></svg>
+  <b>Delta Studio</b><span id="chName"></span>
+  <div class="win" id="winBtns" hidden>
+    <button id="wTop" aria-label="Always on top" title="Always on top"></button>
+    <button id="wMin" aria-label="Minimize" title="Minimize"></button>
+    <button id="wClose" aria-label="Close" title="Close"></button>
+  </div>
+</header>
+<main id="main"></main>
+<div id="foot"></div>
+<nav id="tabs"></nav>
+<div id="modal" class="hidden"></div>
+<div id="toast" class="hidden" role="status"></div>
+<div id="edges" hidden><i data-e="t"></i><i data-e="b"></i><i data-e="l"></i><i data-e="r"></i><i data-e="tl"></i><i data-e="tr"></i><i data-e="bl"></i><i data-e="br"></i></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

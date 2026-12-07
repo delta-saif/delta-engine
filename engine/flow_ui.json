@@ -1,0 +1,75 @@
+{
+ "_note": "Google Flow UI labels per language. The engine reads the page language and uses that block; any other language is reopened in English (?hl=en). If Google changes the UI, fix the labels here. agent_toggle / settings_chip / model_menu / clear_prompt are only for images.flow_agent=false and are not tested in English.",
+ "common": {
+  "home_url": "https://flow.google.com/",
+  "media_img_selector": "img[src*='/asb/']",
+  "count_text": "x1",
+  "agent_prompt_prefix": "Generate exactly ONE image now, using this prompt word for word. Do not rewrite it, do not ask questions, do not make variations. If images are attached, they are the reference for the characters. Prompt: ",
+  "agent_continue": "Please continue the same task with the same rules and the same attached references. These images are still missing, generate each one now as its own separate image and name it exactly with its ID: {IDS}",
+  "captcha_words": [
+   "captcha",
+   "recaptcha",
+   "لست روبوت",
+   "not a robot",
+   "unusual traffic",
+   "i'm not a robot"
+  ],
+  "error_words": [
+   "تعذّر",
+   "تعذر",
+   "حدث خطأ",
+   "فشل",
+   "لا يمكن",
+   "سياسات",
+   "policy",
+   "unable",
+   "failed",
+   "something went wrong"
+  ],
+  "quota_words": [
+   "الحد",
+   "رصيد",
+   "credits",
+   "limit reached",
+   "quota"
+  ]
+ },
+ "ar": {
+  "new_project_text": "مشروع جديد",
+  "project_link_label": "فتح المشروع",
+  "project_title_input_label": "نص قابل للتعديل",
+  "agent_toggle_label": "وكيل Flow",
+  "settings_chip_label": "مشغِّل الإعدادات",
+  "model_menu_label": "اختيار فئة النماذج",
+  "aspect_menu_label_prefix": "نسبة العرض",
+  "image_mode_text": "صورة",
+  "ingredients_button_label": "إضافة المكوّنات إلى مربّع الطلب",
+  "add_n_items_prefix": "إضافة",
+  "submit_label": "بدء الإنشاء",
+  "agent_settings_label": "إعدادات الوكيل",
+  "agent_image_defaults_text": "الإعدادات التلقائية للصور",
+  "back_label": "رجوع",
+  "clear_prompt_label": "محو الطلب",
+  "add_media_label": "قائمة إضافة الوسائط",
+  "upload_text": "تحميل"
+ },
+ "en": {
+  "new_project_text": "New project",
+  "project_link_label": "Open project",
+  "project_title_input_label": "Editable text",
+  "agent_toggle_label": "Flow agent",
+  "settings_chip_label": "Settings trigger",
+  "model_menu_label": "Select model family",
+  "aspect_menu_label_prefix": "Aspect ratio",
+  "image_mode_text": "Image",
+  "ingredients_button_label": "Add ingredients to the prompt box",
+  "add_n_items_prefix": "Add",
+  "submit_label": "Start generation",
+  "agent_settings_label": "Agent settings",
+  "agent_image_defaults_text": "Image defaults",
+  "back_label": "Back",
+  "clear_prompt_label": "Clear prompt",
+  "add_media_label": "Add media menu",
+  "upload_text": "Upload"
+ }
+}

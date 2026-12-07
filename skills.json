@@ -1,0 +1,537 @@
+{
+ "_note": "Every skill and tool the engine uses. No third-party code is stored in this repo: setup installs it from the official source. ONE COPY RULE: the first entry of \"paths\" that exists is the only copy the engine uses; every other copy is ignored.",
+ "items": [
+  {
+   "name": "git",
+   "kind": "system",
+   "command": "git",
+   "version": "any",
+   "license": "GPL-2.0",
+   "source": "https://git-scm.com",
+   "winget": "Git.Git",
+   "other_systems": "apt install git / brew install git",
+   "used_for": "setup",
+   "level": "core"
+  },
+  {
+   "name": "ffmpeg",
+   "kind": "system",
+   "command": "ffmpeg",
+   "version": "9.0.2",
+   "license": "GPL-3.0 (full build)",
+   "source": "https://ffmpeg.org",
+   "winget": "Gyan.FFmpeg",
+   "other_systems": "apt install ffmpeg / brew install ffmpeg",
+   "used_for": "voice, alignment, shorts",
+   "level": "core"
+  },
+  {
+   "name": "chrome",
+   "kind": "system",
+   "command": "chrome",
+   "version": "any",
+   "license": "proprietary, free",
+   "source": "https://www.google.com/chrome/",
+   "winget": "Google.Chrome",
+   "other_systems": "install Google Chrome",
+   "used_for": "Google Flow images, renders",
+   "level": "core"
+  },
+  {
+   "name": "node",
+   "kind": "system",
+   "command": "node",
+   "version": "22.23.3",
+   "license": "MIT",
+   "source": "https://nodejs.org",
+   "winget": "OpenJS.NodeJS.22",
+   "other_systems": "install Node 22 from nodejs.org",
+   "used_for": "HyperFrames, Remotion",
+   "level": "core"
+  },
+  {
+   "name": "uv",
+   "kind": "system",
+   "command": "uv",
+   "version": "any",
+   "license": "MIT OR Apache-2.0",
+   "source": "https://github.com/astral-sh/uv",
+   "winget": "astral-sh.uv",
+   "other_systems": "brew install uv / pipx install uv",
+   "used_for": "Python 3.11 for the shorts clipper",
+   "level": "core"
+  },
+  {
+   "name": "jq",
+   "kind": "system",
+   "command": "jq",
+   "version": "any",
+   "license": "MIT",
+   "source": "https://github.com/jqlang/jq",
+   "winget": "jqlang.jq",
+   "other_systems": "apt install jq / brew install jq",
+   "used_for": "shorts clipper",
+   "level": "core"
+  },
+  {
+   "name": "yt-dlp",
+   "kind": "system",
+   "command": "yt-dlp",
+   "version": "2026.12.06",
+   "license": "Unlicense",
+   "source": "https://github.com/yt-dlp/yt-dlp",
+   "winget": "yt-dlp.yt-dlp",
+   "other_systems": "uv tool install yt-dlp==2026.12.6",
+   "used_for": "video links for breakdowns",
+   "level": "core"
+  },
+  {
+   "name": "fastapi",
+   "kind": "python",
+   "version": "0.165.2",
+   "license": "MIT",
+   "source": "https://pypi.org/project/fastapi/0.165.2/",
+   "module": "fastapi",
+   "used_for": "Delta Studio",
+   "level": "core"
+  },
+  {
+   "name": "uvicorn",
+   "kind": "python",
+   "version": "0.55.0",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/uvicorn/0.55.0/",
+   "module": "uvicorn",
+   "used_for": "Delta Studio",
+   "level": "core"
+  },
+  {
+   "name": "pywebview",
+   "kind": "python",
+   "version": "6.2.1",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/pywebview/6.2.1/",
+   "module": "webview",
+   "used_for": "Delta Studio window",
+   "level": "core"
+  },
+  {
+   "name": "pyinstaller",
+   "kind": "python",
+   "version": "6.22.3",
+   "license": "GPL-2.0 with exception",
+   "source": "https://pypi.org/project/pyinstaller/6.22.3/",
+   "module": "PyInstaller",
+   "used_for": "builds Delta Studio.exe",
+   "level": "core"
+  },
+  {
+   "name": "google-genai",
+   "kind": "python",
+   "version": "3.7.0",
+   "license": "Apache-2.0",
+   "source": "https://pypi.org/project/google-genai/3.7.0/",
+   "module": "google.genai",
+   "used_for": "Gemini voice (optional)",
+   "level": "core"
+  },
+  {
+   "name": "kokoro-onnx",
+   "kind": "python",
+   "version": "0.4.7",
+   "license": "MIT",
+   "source": "https://pypi.org/project/kokoro-onnx/0.4.7/",
+   "module": "kokoro_onnx",
+   "used_for": "local voice",
+   "level": "core"
+  },
+  {
+   "name": "faster-whisper",
+   "kind": "python",
+   "version": "1.2.1",
+   "license": "MIT",
+   "source": "https://pypi.org/project/faster-whisper/1.2.1/",
+   "module": "faster_whisper",
+   "used_for": "word timings",
+   "level": "core"
+  },
+  {
+   "name": "onnxruntime",
+   "kind": "python",
+   "version": "1.32.0",
+   "license": "MIT",
+   "source": "https://pypi.org/project/onnxruntime/1.32.0/",
+   "module": "onnxruntime",
+   "used_for": "local models",
+   "level": "core"
+  },
+  {
+   "name": "numpy",
+   "kind": "python",
+   "version": "2.5.5",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/numpy/2.5.5/",
+   "module": "numpy",
+   "used_for": "engine",
+   "level": "core"
+  },
+  {
+   "name": "scipy",
+   "kind": "python",
+   "version": "1.18.1",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/scipy/1.18.1/",
+   "module": "scipy",
+   "used_for": "cutouts",
+   "level": "core"
+  },
+  {
+   "name": "opencv-python",
+   "kind": "python",
+   "version": "5.1.0.95",
+   "license": "Apache-2.0",
+   "source": "https://pypi.org/project/opencv-python/5.1.0.95/",
+   "module": "cv2",
+   "used_for": "cutouts",
+   "level": "core"
+  },
+  {
+   "name": "pillow",
+   "kind": "python",
+   "version": "13.0.0",
+   "license": "MIT-CMU",
+   "source": "https://pypi.org/project/pillow/13.0.0/",
+   "module": "PIL",
+   "used_for": "thumbnails",
+   "level": "core"
+  },
+  {
+   "name": "playwright",
+   "kind": "python",
+   "version": "1.65.3",
+   "license": "Apache-2.0",
+   "source": "https://pypi.org/project/playwright/1.65.3/",
+   "module": "playwright",
+   "used_for": "drives the installed Chrome (no browser download)",
+   "level": "core"
+  },
+  {
+   "name": "pyJianYingDraft",
+   "kind": "python",
+   "version": "0.3.1",
+   "license": "Apache-2.0",
+   "source": "https://pypi.org/project/pyJianYingDraft/0.3.1/",
+   "module": "pyJianYingDraft",
+   "used_for": "CapCut draft",
+   "level": "core"
+  },
+  {
+   "name": "python-dotenv",
+   "kind": "python",
+   "version": "1.2.4",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/python-dotenv/1.2.4/",
+   "module": "dotenv",
+   "used_for": ".env",
+   "level": "core"
+  },
+  {
+   "name": "soundfile",
+   "kind": "python",
+   "version": "0.14.0",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/soundfile/0.14.0/",
+   "module": "soundfile",
+   "used_for": "audio files",
+   "level": "core"
+  },
+  {
+   "name": "hyperframes",
+   "kind": "skill",
+   "method": "hyperframes-skill",
+   "version": "0.10.15",
+   "commit": "d0472870e7be9813b95e80baaecff6f37f725693",
+   "source": "https://github.com/heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "used_for": "docs scenes (CCTV, files, titles)",
+   "paths": [
+    "{work}/.claude/skills/hyperframes",
+    "{home}/.claude/skills/hyperframes"
+   ],
+   "level": "core"
+  },
+  {
+   "name": "hyperframes-cli",
+   "kind": "skill",
+   "method": "hyperframes-skill",
+   "version": "0.10.15",
+   "commit": "d0472870e7be9813b95e80baaecff6f37f725693",
+   "source": "https://github.com/heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "used_for": "HyperFrames commands",
+   "paths": [
+    "{work}/.claude/skills/hyperframes-cli",
+    "{home}/.claude/skills/hyperframes-cli"
+   ],
+   "level": "core"
+  },
+  {
+   "name": "media-use",
+   "kind": "skill",
+   "method": "hyperframes-skill",
+   "version": "0.10.15",
+   "commit": "d0472870e7be9813b95e80baaecff6f37f725693",
+   "source": "https://github.com/heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "used_for": "media for HyperFrames videos",
+   "paths": [
+    "{work}/.claude/skills/media-use",
+    "{home}/.claude/skills/media-use"
+   ],
+   "level": "core"
+  },
+  {
+   "name": "hyperframes-npm",
+   "kind": "npm",
+   "method": "hyperframes-npm",
+   "version": "0.10.15",
+   "license": "Apache-2.0",
+   "source": "https://www.npmjs.com/package/hyperframes/v/0.10.15",
+   "used_for": "renders; usage reports are turned off by setup",
+   "level": "core"
+  },
+  {
+   "name": "viral-shorts-clipper",
+   "kind": "skill",
+   "method": "clipper",
+   "version": "git",
+   "commit": "a369fad9d84287edbb8fa3ab515f268e770f683b",
+   "source": "https://github.com/AgriciDaniel/claude-shorts",
+   "license": "MIT",
+   "patch": "patches/viral-shorts-clipper.windows.patch",
+   "paths": [
+    "{work}/.claude/skills/viral-shorts-clipper",
+    "{home}/.claude/skills/viral-shorts-clipper"
+   ],
+   "used_for": "Shorts",
+   "level": "core"
+  },
+  {
+   "name": "clipper-python",
+   "kind": "venv",
+   "method": "clipper-python",
+   "version": "3.11",
+   "license": "see packages",
+   "source": "https://pypi.org",
+   "paths": [
+    "{home}/.shorts-skill"
+   ],
+   "packages": [
+    "faster-whisper==1.2.1",
+    "mediapipe==0.10.21",
+    "numpy==1.26.4",
+    "opencv-python==4.11.0.86"
+   ],
+   "modules": [
+    "faster_whisper",
+    "mediapipe",
+    "cv2"
+   ],
+   "used_for": "Shorts (path fixed by the upstream scripts)",
+   "level": "core"
+  },
+  {
+   "name": "remotion",
+   "kind": "npm",
+   "method": "remotion",
+   "version": "4.0.423",
+   "license": "Remotion License (free for individuals and small companies, check remotion.dev/license)",
+   "source": "https://www.npmjs.com/package/remotion/v/4.0.423",
+   "used_for": "Shorts captions; version locked by the clipper package-lock.json",
+   "level": "core"
+  },
+  {
+   "name": "rea-video",
+   "kind": "tool",
+   "method": "rea-video",
+   "version": "0.1.0",
+   "commit": "4d98dd8dd1838edfa58037cf4df9d1cccc245da7",
+   "source": "https://github.com/JuneYaooo/rea-video",
+   "license": "Apache-2.0",
+   "extras": "asr",
+   "paths": [
+    "{work}/tools/rea-video",
+    "{home}/tools/rea-video"
+   ],
+   "used_for": "video breakdowns; its models (about 470 MB in total) download on first use",
+   "level": "core"
+  },
+  {
+   "name": "whisper.cpp",
+   "kind": "tool",
+   "method": "whisper-cpp",
+   "version": "1.9.6",
+   "build": "b5907",
+   "license": "MIT",
+   "source": "https://github.com/ggml-org/whisper.cpp",
+   "windows_url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-x64.zip",
+   "sha256": "ecca07b277d943e9b9f4712856a144b857271a6b333104e511e1988e80db582b",
+   "paths": [
+    "{work}/tools/whisper.cpp",
+    "{home}/tools/whisper.cpp"
+   ],
+   "other_systems": "brew install whisper-cpp, or build it from source",
+   "used_for": "HyperFrames transcripts",
+   "level": "core"
+  },
+  {
+   "name": "kokoro-model",
+   "kind": "model",
+   "method": "files",
+   "version": "1.0",
+   "license": "Apache-2.0",
+   "source": "https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0",
+   "size_mb": 354,
+   "paths": [
+    "{work}/models/kokoro"
+   ],
+   "files": [
+    {
+     "name": "kokoro-v1.0.onnx",
+     "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
+     "size": 325532387,
+     "sha256": "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5"
+    },
+    {
+     "name": "voices-v1.0.bin",
+     "url": "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin",
+     "size": 28214398,
+     "sha256": "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d"
+    }
+   ],
+   "used_for": "local voice",
+   "level": "core"
+  },
+  {
+   "name": "faster-whisper-model",
+   "kind": "model",
+   "method": "fw-model",
+   "version": "small.en",
+   "license": "MIT",
+   "source": "https://huggingface.co/Systran/faster-whisper-small.en",
+   "size_mb": 486,
+   "used_for": "word timings",
+   "level": "core"
+  },
+  {
+   "name": "whisper-cpp-model",
+   "kind": "model",
+   "method": "files",
+   "version": "base.en",
+   "license": "MIT",
+   "source": "https://huggingface.co/ggerganov/whisper.cpp",
+   "size_mb": 148,
+   "paths": [
+    "{home}/.cache/hyperframes/whisper/models"
+   ],
+   "files": [
+    {
+     "name": "ggml-base.en.bin",
+     "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin",
+     "sha256": "a03779c86df3323075f5e796cb2ce5029f00ec8869eee3fdfb897afe36c6d002"
+    }
+   ],
+   "used_for": "HyperFrames transcripts",
+   "level": "core"
+  },
+  {
+   "name": "rembg",
+   "kind": "extra-python",
+   "method": "extra-python",
+   "version": "2.0.89",
+   "license": "MIT",
+   "source": "https://pypi.org/project/rembg/2.0.89/",
+   "module": "rembg",
+   "pip": "rembg[cpu]==2.0.89",
+   "level": "extra",
+   "used_for": "cutouts and thumbnail figures (switch cutout.method)"
+  },
+  {
+   "name": "scenedetect",
+   "kind": "extra-python",
+   "method": "extra-python",
+   "version": "0.7.4",
+   "license": "BSD-3-Clause",
+   "source": "https://pypi.org/project/scenedetect/0.7.4/",
+   "module": "scenedetect",
+   "pip": "scenedetect==0.7.4",
+   "level": "extra",
+   "used_for": "PySceneDetect: shot count of competitor videos (switch shots.method)"
+  },
+  {
+   "name": "librosa",
+   "kind": "extra-python",
+   "method": "extra-python",
+   "version": "1.0.1",
+   "license": "ISC",
+   "source": "https://pypi.org/project/librosa/1.0.1/",
+   "module": "librosa",
+   "pip": "librosa==1.0.1",
+   "level": "extra",
+   "used_for": "beats of the music (switch beat_snap.enabled)"
+  },
+  {
+   "name": "rembg-small-model",
+   "kind": "model",
+   "method": "files",
+   "version": "u2netp",
+   "license": "Apache-2.0",
+   "source": "https://github.com/xuebinqin/U-2-Net",
+   "size_mb": 5,
+   "level": "extra",
+   "paths": [
+    "{work}/models/rembg"
+   ],
+   "files": [
+    {
+     "name": "u2netp.onnx",
+     "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx",
+     "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8"
+    }
+   ],
+   "used_for": "default rembg model"
+  },
+  {
+   "name": "birefnet-model",
+   "kind": "model",
+   "method": "birefnet",
+   "version": "general-epoch_244",
+   "license": "MIT",
+   "source": "https://github.com/ZhengPeng7/BiRefNet",
+   "size_mb": 973,
+   "big": true,
+   "level": "extra",
+   "paths": [
+    "{work}/models/rembg"
+   ],
+   "files": [
+    {
+     "name": "birefnet-general.onnx",
+     "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-epoch_244.onnx",
+     "size": 972666916
+    }
+   ],
+   "used_for": "rembg model; over 500 MB, so setup needs --big"
+  },
+  {
+   "name": "reverse-any-video",
+   "kind": "skill",
+   "level": "unused",
+   "version": "0.10.15",
+   "commit": "d0472870e7be9813b95e80baaecff6f37f725693",
+   "source": "https://github.com/heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "used_for": "OPTIONAL / UNUSED: needs paid HeyGen. rea-video is used for video breakdowns. Setup never installs it."
+  }
+ ]
+}

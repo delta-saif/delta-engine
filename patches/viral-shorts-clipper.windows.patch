@@ -1,0 +1,184 @@
+diff --git a/SKILL.md b/SKILL.md
+index 39e6391..6a1b72e 100644
+--- a/SKILL.md
++++ b/SKILL.md
+@@ -1,20 +1,6 @@
+ ---
+-name: shorts
+-description: >
+-  Interactive longform-to-shortform video creator. Extracts viral-ready short clips
+-  from long videos using Claude as the orchestrator. Transcribes with faster-whisper
+-  (GPU), Claude scores and presents candidate segments interactively, user picks and
+-  adjusts, Remotion renders premium animated captions (Bold/Bounce/Clean styles),
+-  FFmpeg exports platform-optimized files (YouTube Shorts, TikTok, Instagram Reels).
+-  Use when user says "shorts", "short clips", "shortform", "extract clips",
+-  "tiktok from video", "reels from video", "vertical clips", or "create shorts".
+-allowed-tools:
+-  - Bash
+-  - Read
+-  - Write
+-  - Edit
+-  - AskUserQuestion
+-  - Task
++name: viral-shorts-clipper
++description: Turn a long video into viral vertical Shorts/TikTok/Reels clips with animated captions (faster-whisper transcript, Claude picks segments, Remotion captions, FFmpeg export). Use for shorts, short clips, reels or vertical clips from a video.
+ ---
+ 
+ # shorts — Interactive Shortform Video Creator
+@@ -30,7 +16,7 @@ Before starting, locate the project root:
+ ```bash
+ # Try common locations in priority order
+ SHORTS_ROOT=""
+-for dir in "$HOME/.claude/skills/shorts" "$HOME/.claude/skills/claude-shorts" "$HOME/claude-shorts" "$(pwd)"; do
++for dir in "$(pwd)/.claude/skills/viral-shorts-clipper" "$HOME/.claude/skills/viral-shorts-clipper" "$HOME/.claude/skills/claude-shorts" "$HOME/claude-shorts" "$(pwd)"; do
+     if [ -f "$dir/SKILL.md" ]; then
+         SHORTS_ROOT="$dir"
+         break
+@@ -47,6 +33,14 @@ SHORTS_TMP="${SHORTS_TMP:-/tmp/claude-shorts}"
+ mkdir -p "$SHORTS_TMP/clips"
+ ```
+ 
++**Windows (this PC):** run every step in Git Bash, and start each Bash call with the lines
++below (shell state does not carry over between calls). Transcribe with `--model small.en`
++(already cached) and `--device cpu`; `large-v3` is a ~3 GB download, so ask the user first.
++Rendering uses the installed Chrome (`CHROME_PATH` overrides); never download a browser.
++```bash
++export PYTHONUTF8=1 PATH="$HOME/.shorts-skill/Scripts:$PATH"
++```
++
+ ## 10-Step Interactive Pipeline
+ 
+ ### Step 1: PREFLIGHT
+@@ -74,7 +68,7 @@ Audio extraction is handled internally by transcribe.py:
+ ```bash
+ VENV="$HOME/.video-skill"
+ [ -d "$VENV" ] || VENV="$HOME/.shorts-skill"
+-source "$VENV/bin/activate"
++source "$VENV/bin/activate" 2>/dev/null || source "$VENV/Scripts/activate"
+ 
+ python3 "$SHORTS_ROOT/scripts/transcribe.py" INPUT_FILE \
+     --output $SHORTS_TMP/transcript.json
+diff --git a/remotion/render.mjs b/remotion/render.mjs
+index f4ee30f..b4bbc2d 100644
+--- a/remotion/render.mjs
++++ b/remotion/render.mjs
+@@ -95,7 +95,11 @@ async function main() {
+   console.log(JSON.stringify({ action: "bundle", status: "complete", time_sec: bundleTime }));
+ 
+   // Open shared browser instance
+-  const browser = await openBrowser("chrome");
++  // Use the installed Chrome on Windows; never download a browser.
++  const winChrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
++  const browserExecutable = process.env.CHROME_PATH || (fs.existsSync(winChrome) ? winChrome : null);
++  const chromeOpts = browserExecutable ? { browserExecutable, chromeMode: "chrome-for-testing" } : {};
++  const browser = await openBrowser("chrome", chromeOpts);
+ 
+   const results = [];
+ 
+@@ -175,6 +179,7 @@ async function main() {
+             id: "ShortVideo",
+             inputProps,
+             puppeteerInstance: browser,
++            ...chromeOpts,
+           });
+ 
+           await renderMedia({
+@@ -185,6 +190,7 @@ async function main() {
+             outputLocation: outputPath,
+             inputProps,
+             puppeteerInstance: browser,
++            ...chromeOpts,
+           });
+ 
+           const renderTime = ((Date.now() - startRender) / 1000).toFixed(1);
+diff --git a/scripts/export.sh b/scripts/export.sh
+index 0eb7e80..d35236b 100755
+--- a/scripts/export.sh
++++ b/scripts/export.sh
+@@ -137,7 +137,7 @@ for input_file in "$INPUT_DIR"/short_*.mp4; do
+         # Skip if output already exists (use --force to overwrite)
+         if [ -f "$output_file" ] && [ "$FORCE" != "true" ]; then
+             size=$(du -k "$output_file" | cut -f1)
+-            size_mb=$(echo "scale=1; $size / 1024" | bc)
++            size_mb=$(awk -v s="$size" 'BEGIN{printf "%.1f", s/1024}')
+             duration=$(ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$output_file" 2>/dev/null)
+             duration_int=$(printf "%.0f" "$duration" 2>/dev/null || echo "0")
+             RESULTS+=("{\"file\":\"$output_file\",\"platform\":\"$plat\",\"duration\":\"${duration_int}s\",\"size_mb\":$size_mb,\"skipped\":true}")
+@@ -148,7 +148,7 @@ for input_file in "$INPUT_DIR"/short_*.mp4; do
+ 
+         # Get file info
+         size=$(du -k "$output_file" | cut -f1)
+-        size_mb=$(echo "scale=1; $size / 1024" | bc)
++        size_mb=$(awk -v s="$size" 'BEGIN{printf "%.1f", s/1024}')
+         duration=$(ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$output_file" 2>/dev/null)
+         duration_int=$(printf "%.0f" "$duration" 2>/dev/null || echo "0")
+ 
+diff --git a/scripts/preflight.sh b/scripts/preflight.sh
+index 981a688..995bf77 100755
+--- a/scripts/preflight.sh
++++ b/scripts/preflight.sh
+@@ -72,7 +72,8 @@ if [ -z "$VENV" ]; then
+     ERRORS+=("Python venv not found — run: bash setup.sh")
+ else
+     # Check faster-whisper is installed
+-    if ! "$VENV/bin/python3" -c "import faster_whisper" 2>/dev/null; then
++    VPY="$VENV/bin/python3"; [ -x "$VENV/Scripts/python.exe" ] && VPY="$VENV/Scripts/python.exe"
++    if ! "$VPY" -c "import faster_whisper" 2>/dev/null; then
+         ERRORS+=("faster-whisper not installed in $VENV — run: bash setup.sh")
+     fi
+ fi
+diff --git a/scripts/validate.sh b/scripts/validate.sh
+index 3c91873..91bb4ad 100755
+--- a/scripts/validate.sh
++++ b/scripts/validate.sh
+@@ -40,19 +40,19 @@ for file in "$OUTPUT_DIR"/short_*.mp4; do
+     basename=$(basename "$file")
+ 
+     # 1. Check file is playable (ffprobe returns valid streams)
+-    if ! ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$file" &>/dev/null; then
++    if ! ffprobe -v quiet -show_entries format=duration -of default=nw=1:nk=1 "$file" &>/dev/null; then
+         ISSUES+=("File is not playable or corrupt")
+     fi
+ 
+     # 2. Check video stream exists and resolution is 1080x1920
+-    width=$(ffprobe -v quiet -select_streams v:0 -show_entries stream=width -of csv=p=0 "$file" 2>/dev/null || echo "0")
+-    height=$(ffprobe -v quiet -select_streams v:0 -show_entries stream=height -of csv=p=0 "$file" 2>/dev/null || echo "0")
++    width=$(ffprobe -v quiet -select_streams v:0 -show_entries stream=width -of default=nw=1:nk=1 "$file" 2>/dev/null || echo "0")
++    height=$(ffprobe -v quiet -select_streams v:0 -show_entries stream=height -of default=nw=1:nk=1 "$file" 2>/dev/null || echo "0")
+     if [ "$width" != "1080" ] || [ "$height" != "1920" ]; then
+         ISSUES+=("Resolution is ${width}x${height}, expected 1080x1920")
+     fi
+ 
+     # 3. Check audio track exists
+-    audio_codec=$(ffprobe -v quiet -select_streams a:0 -show_entries stream=codec_name -of csv=p=0 "$file" 2>/dev/null || echo "")
++    audio_codec=$(ffprobe -v quiet -select_streams a:0 -show_entries stream=codec_name -of default=nw=1:nk=1 "$file" 2>/dev/null || echo "")
+     if [ -z "$audio_codec" ]; then
+         ISSUES+=("No audio track found")
+     fi
+@@ -71,7 +71,7 @@ for file in "$OUTPUT_DIR"/short_*.mp4; do
+     fi
+ 
+     # 5. Check duration is within shorts range (3-90 seconds)
+-    duration=$(ffprobe -v quiet -show_entries format=duration -of csv=p=0 "$file" 2>/dev/null || echo "0")
++    duration=$(ffprobe -v quiet -show_entries format=duration -of default=nw=1:nk=1 "$file" 2>/dev/null || echo "0")
+     dur_int=$(printf "%.0f" "$duration" 2>/dev/null || echo "0")
+     if [ "$dur_int" -lt 3 ] || [ "$dur_int" -gt 90 ]; then
+         ISSUES+=("Duration ${dur_int}s is outside 3-90s range")
+@@ -79,7 +79,7 @@ for file in "$OUTPUT_DIR"/short_*.mp4; do
+ 
+     # 6. Check file size against platform limit
+     file_size=$(stat -c%s "$file" 2>/dev/null || stat -f%z "$file" 2>/dev/null || echo "0")
+-    size_mb=$(echo "scale=1; $file_size / 1048576" | bc)
++    size_mb=$(awk -v s="$file_size" 'BEGIN{printf "%.1f", s/1048576}')
+ 
+     platform="unknown"
+     limit=0
+@@ -95,7 +95,7 @@ for file in "$OUTPUT_DIR"/short_*.mp4; do
+     fi
+ 
+     # 7. Check video codec is H.264
+-    video_codec=$(ffprobe -v quiet -select_streams v:0 -show_entries stream=codec_name -of csv=p=0 "$file" 2>/dev/null || echo "")
++    video_codec=$(ffprobe -v quiet -select_streams v:0 -show_entries stream=codec_name -of default=nw=1:nk=1 "$file" 2>/dev/null || echo "")
+     if [ "$video_codec" != "h264" ]; then
+         ISSUES+=("Video codec is ${video_codec}, expected h264")
+     fi

@@ -1,0 +1,17 @@
+{
+  "name": "delta",
+  "version": "0.1.0",
+  "description": "Make faceless YouTube videos by talking to Claude: idea, script, voice, pictures, CapCut project, thumbnail and metadata.",
+  "author": {
+    "name": "Delta Engine contributors"
+  },
+  "license": "MIT",
+  "keywords": [
+    "youtube",
+    "video",
+    "capcut",
+    "voiceover",
+    "thumbnail",
+    "shorts"
+  ]
+}

@@ -1,0 +1,5 @@
+- A faceless channel of "Every X Explained" videos. English only. Plain words a 12-year-old understands.
+- Start with the most surprising fact. The intro is under 45 seconds and says why the topic matters.
+- One idea per sentence. End every item with a question or a hint that leads to the next one.
+- True facts only. When something is a legend or a theory, say so. Never copy another video.
+- The ending recalls every item.

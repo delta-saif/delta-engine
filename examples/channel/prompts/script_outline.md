@@ -1,0 +1,1 @@
+TASK: write only the OUTLINE: hook (first 45 seconds), the items in order with the key story beat and rehook of each, and the ending that recalls every item. Plain text, no preamble.

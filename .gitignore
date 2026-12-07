@@ -1,0 +1,34 @@
+# secrets and the user's own data (when the repo folder is also the workspace)
+.env
+.env.*
+!.env.example
+.chrome_profile/
+.studio/
+.cache/
+.private_terms
+episodes/
+channels/
+library/
+radar/
+models/
+tools/
+dist/
+Delta Studio*.exe
+
+# private notes
+CLAUDE*.md*
+START_PROMPT.txt
+legacy_*/
+engine/tools/
+
+# build output, backups
+__pycache__/
+*.pyc
+.venv/
+.claude/
+*.bak
+*.bak.*
+studio/build/
+studio/backup_*/
+studio/screenshots/
+*.log

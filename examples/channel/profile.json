@@ -1,0 +1,158 @@
+{
+ "_about": "Your channel: name, look, voice, prompts, radar. Claude and the engine read everything from here.",
+ "id": "my-channel",
+ "name": "My Channel",
+ "language": "en",
+ "ui": {
+  "bg": "#0b0b0d",
+  "panel": "#151518",
+  "red": "#D7263D",
+  "yellow": "#F2C14E",
+  "text": "#ECECEC",
+  "fonts": [
+   "Cairo",
+   "Tajawal"
+  ]
+ },
+ "prompts": "prompts",
+ "script": {
+  "words": 1500,
+  "rules": "rules.md",
+  "skills_dir": "skills",
+  "skills": [],
+  "versions": [
+   {
+    "v": 1,
+    "angle": "Follow the outline closely."
+   },
+   {
+    "v": 2,
+    "angle": "Same outline, but a different hook and stronger cliffhangers between items."
+   }
+  ],
+  "chapter_regex": "Number (\\w+)\\.\\s*([^.]+(?:\\.\\d+)?)"
+ },
+ "voice": {
+  "model": "gemini-3.8-flash-tts",
+  "voice": "Charon",
+  "language": "en-US",
+  "style": "Calm, clear American narrator. Steady pace, short pauses between sentences.",
+  "chunks": "chunks.json",
+  "max_chunks": 8,
+  "chunk_words": 300,
+  "gap_s": 0.55,
+  "align_model": "small.en",
+  "local_voice": "am_michael",
+  "local_speed": 0.95,
+  "candidates": [
+   "Algenib",
+   "Charon",
+   "Enceladus"
+  ],
+  "local_candidates": [
+   "am_michael",
+   "am_onyx",
+   "bm_george"
+  ],
+  "sample_fallback": "Every great story starts with one small question. This is ours."
+ },
+ "tts_backend": "local",
+ "channel_voice": {},
+ "image_style": {
+  "base": "Clean 2D illustration, cinematic lighting, simple clean composition with one focal point. Humans have simple bodies and round heads with minimal faces. Soft muted background, the main subject in vivid colours. No text, no letters, no numbers, no logos, no watermark, no border, no frame.",
+  "scene": "{BASE} Widescreen 16:9 full-frame illustration, the character is clearly doing the action.",
+  "bg": "{BASE} Widescreen 16:9 empty location, no people, no creatures, room for a character to be added.",
+  "doc": "A realistic-looking but illustrated document or screen insert, widescreen 16:9, one focal point. No readable text, no logos, no watermark.",
+  "cutout": "{BASE} Square 1:1. Full body, the whole figure visible with margin, centred, isolated on a PURE WHITE background, no ground shadow, no scenery, no frame."
+ },
+ "aspect": {
+  "scene": "16:9",
+  "bg": "16:9",
+  "doc": "16:9",
+  "cutout": "1:1",
+  "ref": "1:1"
+ },
+ "images": {
+  "context": "an animated explainer video",
+  "extra_rules": [
+   "Family friendly, no gore."
+  ],
+  "backend": "flow",
+  "flow_mode": "batch",
+  "flow_agent": true,
+  "flow_model": "Nano Banana 2.1",
+  "flow_project_prefix": "Delta",
+  "part_items": 24,
+  "part_refs": 6
+ },
+ "library": {
+  "media_dirs": [
+   "images/gen",
+   "images/cut",
+   "images/ph",
+   "images/ui",
+   "lib:ui",
+   "lib:ov",
+   "lib:mascot"
+  ],
+  "sfx_dirs": [
+   "lib:sfx"
+  ],
+  "grid_json": "images/ui/grid.json",
+  "grid_zoom": 2.6
+ },
+ "capcut": {
+  "draft_name": "DELTA",
+  "target": "",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30
+ },
+ "captions": {
+  "every_nth_line": 2,
+  "max_words": 4,
+  "red": [],
+  "yellow": []
+ },
+ "thumbnail": {
+  "accent": [
+   0,
+   102,
+   204
+  ],
+  "accent2": [
+   255,
+   200,
+   60
+  ],
+  "fonts": [
+   "lib:fonts/Montserrat-Black.ttf",
+   "C:/Windows/Fonts/ariblk.ttf",
+   "C:/Windows/Fonts/arialbd.ttf",
+   "/System/Library/Fonts/Supplemental/Arial Black.ttf",
+   "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+  ]
+ },
+ "radar": {
+  "channels": "radar_channels.json",
+  "out": "../../radar/outliers.csv",
+  "min_ratio": 3,
+  "search": [
+   "every explained documentary",
+   "animated explainer list"
+  ]
+ },
+ "cutout": {
+  "method": "rembg",
+  "model": "u2netp",
+  "specks": true
+ },
+ "beat_snap": {
+  "enabled": true,
+  "window_s": 0.15
+ },
+ "shots": {
+  "method": "scenedetect",
+  "threshold": 10
+ }
+}

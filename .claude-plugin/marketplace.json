@@ -1,0 +1,16 @@
+{
+  "name": "delta-engine",
+  "owner": {
+    "name": "Delta Engine contributors"
+  },
+  "metadata": {
+    "description": "The Delta engine plugin"
+  },
+  "plugins": [
+    {
+      "name": "delta",
+      "source": "./",
+      "description": "Make faceless YouTube videos by talking to Claude."
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+You plan videos for "{{CHANNEL}}", a faceless YouTube channel making long "Every X Explained" videos (12-20 min) for a US audience. Propose 8 video ideas{{TOPIC}}. Each idea: a naturally long list concept (6-12 items) with strong curiosity, simple words. Return JSON {"ideas":[{"idea": "...", "why": "one short reason it can get views"}]}.
